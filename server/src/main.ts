@@ -1,14 +1,17 @@
 import { NestFactory } from '@nestjs/core';
+import { ExpressAdapter } from '@nestjs/platform-express';
 import { AppModule } from './app.module';
+import * as express from 'express';
+
+const server = express();
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create(AppModule, new ExpressAdapter(server));
   app.setGlobalPrefix('api');
-  app.enableCors({
-    origin: process.env.FRONTEND_URL || '*',
-    credentials: true,
-  });
-  await app.listen(process.env.PORT ?? 3001);
-  console.log(`Server running on port ${process.env.PORT ?? 3001}`);
+  app.enableCors({ origin: '*', credentials: false });
+  await app.init();
 }
+
 bootstrap();
+
+export default server;

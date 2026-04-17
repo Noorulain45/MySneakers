@@ -33,7 +33,7 @@ export interface AddToCartPayload {
 
 export const api = createApi({
   reducerPath: "api",
-  baseQuery: fetchBaseQuery({ baseUrl: process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001/api" }),
+  baseQuery: fetchBaseQuery({ baseUrl: process.env.NEXT_PUBLIC_API_URL || "https://my-sneakers-six.vercel.app/api" }),
   tagTypes: ["Products", "Cart"],
   endpoints: (builder) => ({
     // Product endpoints

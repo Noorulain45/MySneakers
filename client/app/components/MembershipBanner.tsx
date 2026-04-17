@@ -5,19 +5,7 @@ import Image from "next/image";
 export default function MembershipBanner() {
   return (
     <Box sx={{ py: 4 }}>
-      <Typography
-        sx={{
-          fontFamily: "Montserrat, sans-serif",
-          fontWeight: 800,
-          fontSize: 16,
-          color: "black",
-          mb: 2,
-          textTransform: "uppercase",
-          pl: { xs: 2, md: 6 },
-        }}
-      >
-        MORE NIKE PRODUCTS
-      </Typography>
+          
 
       {/* Banner */}
       <Box
